@@ -1,61 +1,83 @@
 # Code Sprint
 
 Online coding assessment platform with:
-- Next.js frontend (root workspace)
+- Vite + React + TypeScript frontend ([frontend](frontend))
 - Express + MongoDB backend ([backend](backend))
 
 ## Features
 
-- Participant login and assessment flow
-- Admin control panel for assessment operations
-- Question management and submissions
+- Participant login, waiting room, and fullscreen-guarded assessment flow
+- LeetCode-style resizable code editor (Monaco Editor) with multi-language support (C++, Python, Java) and terminal-style error output
+- Participant progress dashboard with live countdown timer, score tracking, and testcase completion
+- Admin control panel for managing assessments, question bank, test cases, code templates, and live leaderboard
+- Light & dark theme toggle across all pages
 - Environment-based branding for title, provider, and logo
 
 ## Tech Stack
 
-- Frontend: Next.js, React, Tailwind CSS
-- Backend: Express, Mongoose, JWT
-- Database: MongoDB
+- **Frontend**: React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Monaco Editor
+- **Backend**: Express, Mongoose, JWT, Judge0
+- **Database**: MongoDB
+
+## Screenshots
+
+### Participant Assessment & Coding UI
+
+#### Assessment Overview & Timer
+![Participant Score and Question Progress](photos/score_of_user_and_details_of_completed_questions.png)
+
+#### LeetCode-Style Code Editor & Results
+![LeetCode-Style Program Editor](photos/program-editor.png)
+
+### Admin Control Panel
+
+#### Assessment Management
+![Admin Assessment Details](photos/assessment_details.png)
+
+#### Live Leaderboard
+![Admin Live Leaderboard](photos/live_leaderboard.png)
+
+#### Question Bank — Problem Details
+![Admin Question Bank - Problem Details](photos/problem_details.png)
+
+#### Question Bank — Test Cases
+![Admin Question Bank - Test Cases](photos/test_Cases.png)
+
+#### Question Bank — Code Templates
+![Admin Question Bank - Code Templates](photos/question-list__code-templates.png)
 
 ## Project Structure
 
-- Frontend app: [app](app)
-- UI components: [components](components)
+- Frontend app: [frontend/src](frontend/src)
 - Backend API: [backend](backend)
-- API client: [lib/api.js](lib/api.js)
+- Screenshots: [photos](photos)
 
 ## Environment Setup
 
-This repository now includes safe env templates:
-
-- Frontend template: [.env.local.example](.env.local.example)
-- Backend template: [backend/.env.example](backend/.env.example)
-
 ### 1. Frontend env
 
-Create [.env.local](.env.local) in the repository root using the template.
+Create `frontend/.env.local` (or `frontend/.env`) if you want to override defaults:
 
-Variables:
-- NEXT_PUBLIC_APP_TITLE (optional, default: Code Sprint 2026)
-- NEXT_PUBLIC_PROVIDER_NAME (optional, default: Dhanekula Institute of Engineering & Technology)
-- NEXT_PUBLIC_LOGO_URL (optional, default: /diet-logo.png)
-- NEXT_PUBLIC_LOGO_ALT (optional, default: Platform logo)
-- NEXT_PUBLIC_API_BASE_URL (optional, default: http://localhost:5000/api)
+- `VITE_APP_TITLE` (optional, default: `Code Sprint 2026`)
+- `VITE_PROVIDER_NAME` (optional, default: `Dhanekula Institute of Engineering & Technology`)
+- `VITE_LOGO_URL` (optional, default: `/diet-logo.png`)
+- `VITE_LOGO_ALT` (optional, default: `Platform logo`)
+- `VITE_API_BASE_URL` (optional, default: `http://localhost:5000/api`)
 
 ### 2. Backend env
 
-Create [backend/.env](backend/.env) using the template.
+Create [backend/.env](backend/.env) using [backend/.env.example](backend/.env.example).
 
 Required:
-- MONGODB_URI
-- JWT_SECRET
-- ADMIN_ID
-- ADMIN_PASSWORD
+- `MONGODB_URI`
+- `JWT_SECRET` (set explicitly; the code fallback is insecure)
+- `ADMIN_ID`
+- `ADMIN_PASSWORD`
 
 Optional:
-- PORT (default: 5000)
-- JUDGE0_URL (default: http://localhost:2358)
-- FRONTEND_URL (default: http://localhost:3000)
+- `PORT` (default: `5000`)
+- `JUDGE0_URL` (default: `http://localhost:2358`)
+- `FRONTEND_URL` (default: `http://localhost:3000`)
 
 ## Local Development
 
@@ -74,47 +96,27 @@ npm install
 npm run dev
 ```
 
-Backend default URL: http://localhost:5000
+Backend default URL: `http://localhost:5000`
 
 ### Run frontend
 
-1. Open terminal in repository root
+1. Open terminal in [frontend](frontend)
 2. Install dependencies:
 
 ```bash
 npm install
 ```
 
-3. Start frontend in dev mode:
+3. Start frontend in dev mode on port `3000`:
 
 ```bash
-npm run dev
+npm run dev -- --port 3000
 ```
 
-Frontend default URL: http://localhost:3000
+Frontend URL: `http://localhost:3000`
 
 ## Production Notes
 
 - Set all env variables in your hosting platforms (frontend and backend separately).
-- Only use NEXT_PUBLIC_ prefix for non-sensitive frontend values.
+- Only use `VITE_` prefix for non-sensitive frontend values.
 - Never commit real secrets (JWT secret, DB URI, admin password) to git.
-
-## Sample Deployment
-
-link : https://code.yashdev.tech
-
-## sample credentials
-
-id : admin@0911
-password : CodeSprint@0911
-
-## Branding Configuration
-
-You can rebrand for any college/provider without code changes by setting:
-
-- NEXT_PUBLIC_APP_TITLE
-- NEXT_PUBLIC_PROVIDER_NAME
-- NEXT_PUBLIC_LOGO_URL
-- NEXT_PUBLIC_LOGO_ALT
-
-These values are used in the login page and participant header.

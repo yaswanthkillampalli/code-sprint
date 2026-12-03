@@ -30,7 +30,7 @@ async function waitForResult(token) {
 exports.submitCode = async (req, res) => {
     try {
         const { questionId, language, code, type = 'run', username } = req.body;
-
+        console.log(questionId, language, username)
         if (!username) {
             return res.status(400).json({ success: false, error: "Username is required." });
         }
