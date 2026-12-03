@@ -60,7 +60,7 @@ Create `frontend/.env.local` (or `frontend/.env`) if you want to override defaul
 
 - `VITE_APP_TITLE` (optional, default: `Code Sprint 2026`)
 - `VITE_PROVIDER_NAME` (optional, default: `Dhanekula Institute of Engineering & Technology`)
-- `VITE_LOGO_URL` (optional, default: `/diet-logo.png`)
+- `VITE_LOGO_URL` (optional, default: `/code-sprint-logo.png`)
 - `VITE_LOGO_ALT` (optional, default: `Platform logo`)
 - `VITE_API_BASE_URL` (optional, default: `http://localhost:5000/api`)
 
